@@ -7,7 +7,10 @@
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../css/kho-mau/kho-mau.css">
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-    <script src="../script.js" defer></script>
+    <script src="../script.js" defer></script>  
+    <script src="../js/features/templates-data.js" defer></script>
+    <script src="../js/features/gallery-render.js" defer></script>
+    <script src="../js/features/carousel.js" defer></script>
     <script src="../js/kho-mau/kho-mau.js" defer></script>
 </head>
 <body>
@@ -23,7 +26,7 @@
 
         <!-- Thanh điều hướng chính (Desktop & Mobile) -->
         <nav class="nav-menu" id="navMenu">
-            <a href="index.html" class="nav-link active">Trang chủ</a>
+            <a href="../index.html" class="nav-link active">Trang chủ</a>
 
             <!-- Menu Hướng dẫn (Có 3 trang con) -->
             <div class="nav-item has-dropdown">
@@ -81,13 +84,13 @@
         <!-- Tiêu đề trang -->
         <div class="showcase-header">
             <h1 class="showcase-title">KHO TRƯNG BÀY MẪU</h1>
-            <p class="showcase-subtitle">NƠI HỘI TỤ NHỮNG MẪU THIẾT KẾ ĐỘC ĐÁO & CHẤT LƯỢNG</p>
+            <p class="showcase-subtitle">NƠI INTRO BỐC ĐẦU</p>
         </div>
 
         <!-- ================= HÀNG 1: MẪU COMBO ================= -->
         <section class="template-row">
             <div class="row-header">
-                <h2 class="row-title">COMBO</h2>
+                <h2 class="row-title">MẪU CHỦ ĐỀ</h2>
                 <span class="swipe-hint">Kéo để xem thêm &rarr;</span>
             </div>
             
@@ -98,55 +101,7 @@
                 <div class="carousel-track">
                     
                     <!-- THẺ MẪU 1 -->
-                    <!-- Để thêm mẫu mới, bạn chỉ cần copy nguyên khối <a class="template-card">...</a> này -->
-                    <a href="chi-tiet.html" class="template-card combo-card">
-                        <div class="card-thumb">
-                            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=500" alt="Vlog Starter">
-                            <span class="badge combo-badge">COMBO</span>
-                        </div>
-                        <div class="card-info">
-                            <!-- Dòng chữ nhỏ ghi tên mẫu -->
-                            <h3 class="template-name">Vlog Starter + PPTX + Outro</h3>
-                            <!-- Dòng chữ màu cam ghi Xem mẫu -->
-                            <span class="view-link">Xem mẫu &rarr;</span>
-                        </div>
-                    </a>
-
-                    <!-- THẺ MẪU 2 -->
-                    <a href="chi-tiet.html" class="template-card combo-card">
-                        <div class="card-thumb">
-                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=500" alt="Cinematic Theme">
-                            <span class="badge combo-badge">COMBO</span>
-                        </div>
-                        <div class="card-info">
-                            <h3 class="template-name">Cinematic Theme + PPTX</h3>
-                            <span class="view-link">Xem mẫu &rarr;</span>
-                        </div>
-                    </a>
-                    
-                    <!-- THẺ MẪU 3 -->
-                    <a href="chi-tiet.html" class="template-card combo-card">
-                        <div class="card-thumb">
-                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=500" alt="Cyberpunk Style">
-                            <span class="badge combo-badge">COMBO</span>
-                        </div>
-                        <div class="card-info">
-                            <h3 class="template-name">Cyberpunk Style + Outro</h3>
-                            <span class="view-link">Xem mẫu &rarr;</span>
-                        </div>
-                    </a>
-
-                    <!-- THẺ MẪU 4 -->
-                    <a href="chi-tiet.html" class="template-card combo-card">
-                        <div class="card-thumb">
-                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=500" alt="Cyberpunk Style">
-                            <span class="badge combo-badge">COMBO</span>
-                        </div>
-                        <div class="card-info">
-                            <h3 class="template-name">Cyberpunk Style + Outro</h3>
-                            <span class="view-link">Xem mẫu &rarr;</span>
-                        </div>
-                    </a>
+                    <div class="carousel-track" data-category="combo"></div>
 
                 </div>
                 <button class="nav-arrow next-arrow" aria-label="Tiếp theo">&#10095;</button>
@@ -164,18 +119,7 @@
                 <div class="carousel-track">
                     
                     <!-- Thẻ Intro -->
-                    <a href="chi-tiet.html" class="template-card standard-card">
-                        <div class="card-thumb">
-                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=500" alt="Intro Gaming">
-                            <span class="badge app-badge">CapCut</span>
-                            <!-- Nút Play giả lập -->
-                            <div class="play-btn-overlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Play</div>
-                        </div>
-                        <div class="card-info">
-                            <h3 class="template-name">Intro Gaming Hầm Hố</h3>
-                            <span class="view-link">Xem mẫu &rarr;</span>
-                        </div>
-                    </a>
+                    <div class="carousel-track" data-category="intro"></div>
                     
                     <!-- Bạn copy thẻ Intro dán xuống đây để thêm nhiều mẫu... -->
                     
@@ -195,16 +139,7 @@
                 <div class="carousel-track">
                     
                     <!-- Thẻ PPTX -->
-                    <a href="chi-tiet.html" class="template-card standard-card">
-                        <div class="card-thumb">
-                            <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=500" alt="Slide Thuyết Trình">
-                            <span class="badge pptx-badge">PPTX</span>
-                        </div>
-                        <div class="card-info">
-                            <h3 class="template-name">Slide Thuyết Trình Đa Dụng</h3>
-                            <span class="view-link">Xem mẫu &rarr;</span>
-                        </div>
-                    </a>
+                    <div class="carousel-track" data-category="pptx"></div>
 
                      <!-- Bạn copy thẻ PPTX dán xuống đây để thêm nhiều mẫu... -->
 
@@ -224,16 +159,7 @@
                 <div class="carousel-track">
                     
                     <!-- Thẻ Outro -->
-                    <a href="chi-tiet.html" class="template-card standard-card">
-                        <div class="card-thumb">
-                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=500" alt="Outro">
-                            <span class="badge outro-badge">OUTRO</span>
-                        </div>
-                        <div class="card-info">
-                            <h3 class="template-name">Mẫu Outro Youtube</h3>
-                            <span class="view-link">Xem mẫu &rarr;</span>
-                        </div>
-                    </a>
+                    <div class="carousel-track" data-category="outro"></div>
 
                     <!-- Bạn copy thẻ Outro dán xuống đây để thêm nhiều mẫu... -->
 

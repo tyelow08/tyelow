@@ -7,7 +7,7 @@ body{padding-top: 0px;}
     background-color: #f8fafc; 
     color: #11131e;
     min-height: 100vh;
-    padding-top: 40px; /* Bù trừ khoảng cách với Header */
+    padding-top: 40px;
     padding-bottom: 80px;
 }
 
@@ -24,7 +24,7 @@ body{padding-top: 0px;}
 }
 
 .showcase-title {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 800;
     color: #11131e;
     text-transform: uppercase;
@@ -41,15 +41,15 @@ body{padding-top: 0px;}
 
 /* --- Từng Hàng Chứa Mẫu --- */
 .template-row {
-    margin-bottom: 60px;
+    margin-bottom: 10px;
 }
 
 .row-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
+    margin-bottom: 0px;
+    padding-bottom: 5px;
     border-bottom: 2px solid rgba(0, 0, 0, 0.05);
 }
 
@@ -79,7 +79,7 @@ body{padding-top: 0px;}
     overflow-x: auto;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
-    padding: 10px 0 20px 0;
+    padding: 5px 0 10px 0;
     
     /* Ẩn thanh cuộn mặc định */
     -ms-overflow-style: none;  
@@ -253,4 +253,63 @@ body{padding-top: 0px;}
 
 .template-card {
     scroll-snap-align: none !important;
+}
+
+/* =======================================================
+   NHÃN RATIO
+   ======================================================= */
+.template-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-ratios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 10px;
+}
+
+.ratio-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+/* Tự đổi tông nhẹ để dễ phân biệt ngang / dọc / vuông */
+.ratio-chip.is-landscape {
+    color: #334155;
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.ratio-chip.is-vertical {
+    color: #c2410c;
+    background: #fff7ed;
+    border-color: #fed7aa;
+}
+
+.ratio-chip.is-square {
+    color: #374151;
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.card-info .view-link {
+    margin-top: auto;
 }

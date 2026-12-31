@@ -1,111 +1,114 @@
-// ==================== CAROUSEL MÀN HÌNH TRƯNG BÀY (KÉO MƯỢT + QUÁN TÍNH) ====================
+// ==================== CAROUSEL KHO MẪU (TỰ BẮT .carousel-track + QUÁN TÍNH) ====================
 document.addEventListener('DOMContentLoaded', () => {
-    const carousels = document.querySelectorAll('.carousel-container');
+    const tracks = document.querySelectorAll('.carousel-track');
+    console.log('[kho-mau.js] Tìm thấy', tracks.length, 'hàng carousel');
 
-    carousels.forEach(carousel => {
-        const track = carousel.querySelector('.carousel-track');
-        const prevBtn = carousel.querySelector('.prev-arrow');
-        const nextBtn = carousel.querySelector('.next-arrow');
+    tracks.forEach(track => {
+        const carousel = track.closest('.carousel-container') || track.parentElement;
+        const prevBtn = carousel ? carousel.querySelector('.prev-arrow') : null;
+        const nextBtn = carousel ? carousel.querySelector('.next-arrow') : null;
 
-        let momentumID; // Biến lưu vòng lặp quán tính
+        let momentumID = null;
 
-        // 1. Chức năng bấm nút mũi tên
-        if (prevBtn && nextBtn && track) {
-            const scrollAmount = 300; 
-            
+        // 1. Nút mũi tên trái / phải
+        if (prevBtn) {
             prevBtn.addEventListener('click', () => {
-                cancelAnimationFrame(momentumID); // Dừng trượt quán tính (nếu đang chạy)
-                track.style.scrollBehavior = 'smooth';
-                track.scrollBy({ left: -scrollAmount });
-            });
-
-            nextBtn.addEventListener('click', () => {
-                cancelAnimationFrame(momentumID); 
-                track.style.scrollBehavior = 'smooth';
-                track.scrollBy({ left: scrollAmount });
+                cancelAnimationFrame(momentumID);
+                track.style.removeProperty('scroll-behavior');
+                track.scrollBy({ left: -320, behavior: 'smooth' });
             });
         }
 
-        // 2. Chức năng Dùng chuột kéo + QUÁN TÍNH
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                cancelAnimationFrame(momentumID);
+                track.style.removeProperty('scroll-behavior');
+                track.scrollBy({ left: 320, behavior: 'smooth' });
+            });
+        }
+
+        // 2. Kéo chuột ngang + quán tính
         let isDown = false;
-        let startX;
-        let scrollLeft;
-        let isDragging = false; 
-        let velX = 0; // Lưu trữ vận tốc vẩy chuột
+        let isDragging = false;
+        let startX = 0;
+        let startScrollLeft = 0;
+        let velX = 0;
+        let lastMoveTime = 0;
 
-        const preventNativeDrag = (e) => e.preventDefault();
-        track.querySelectorAll('img, a').forEach(el => {
-            el.addEventListener('dragstart', preventNativeDrag);
-        });
+        track.addEventListener('dragstart', (e) => e.preventDefault());
 
-        // HÀM TẠO QUÁN TÍNH TRƯỢT 
         const applyMomentum = () => {
-            if (isDown) return; // Nếu đang giữ chuột thì không trượt tự động
-            
-            track.scrollLeft -= velX;
-            velX *= 0.92; // Hệ số ma sát (Số càng gần 1 trượt càng xa, 0.92 là vừa độ đầm tay)
+            if (isDown) return;
 
-            // Nếu vận tốc vẫn còn đủ lớn thì tiếp tục lặp lại hiệu ứng trượt
+            track.scrollLeft += velX;
+            velX *= 0.92;
+
             if (Math.abs(velX) > 0.5) {
                 momentumID = requestAnimationFrame(applyMomentum);
             } else {
-                track.style.scrollBehavior = 'smooth'; // Phục hồi cuộn mượt khi xe đã dừng hẳn
+                track.style.removeProperty('scroll-behavior');
             }
         };
 
-        // KHI NHẤN CHUỘT
+        const stopDragging = () => {
+            if (!isDown) return;
+            isDown = false;
+            track.style.cursor = 'grab';
+
+            if (Date.now() - lastMoveTime > 80) {
+                velX = 0;
+            }
+            applyMomentum();
+        };
+
         track.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+
+            if (track.scrollWidth <= track.clientWidth) {
+                console.warn('[kho-mau.js] Hàng chưa đủ rộng để cuộn ngang:', track.dataset.category || track);
+                return;
+            }
+
             isDown = true;
             isDragging = false;
+            velX = 0;
+            lastMoveTime = Date.now();
+
+            cancelAnimationFrame(momentumID);
             track.style.cursor = 'grabbing';
-            track.style.scrollBehavior = 'auto'; // Tắt cuộn mượt để thẻ dính chặt vào tay
-            
-            cancelAnimationFrame(momentumID); // Chạm tay vào là băng chuyền phải dừng lại ngay
-            velX = 0; // Reset tốc độ
-            
-            startX = e.pageX - track.offsetLeft;
-            scrollLeft = track.scrollLeft;
+            track.style.setProperty('scroll-behavior', 'auto', 'important');
+            track.style.setProperty('scroll-snap-type', 'none', 'important');
+
+            startX = e.clientX;
+            startScrollLeft = track.scrollLeft;
         });
 
-        // KHI THẢ CHUỘT (Ở BẤT KỲ ĐÂU)
-        window.addEventListener('mouseup', () => {
+        window.addEventListener('mousemove', (e) => {
             if (!isDown) return;
-            isDown = false;
-            track.style.cursor = 'grab';
-            applyMomentum(); // BẮT ĐẦU TRƯỢT QUÁN TÍNH
-        });
+            e.preventDefault();
 
-        // KHI VĂNG CHUỘT RA KHỎI KHUNG KÉO
-        track.addEventListener('mouseleave', () => {
-            if (!isDown) return;
-            isDown = false;
-            track.style.cursor = 'grab';
-            applyMomentum(); // BẮT ĐẦU TRƯỢT QUÁN TÍNH
-        });
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 5) {
+                isDragging = true;
+            }
 
-        // KHI ĐANG KÉO CHUỘT
-        track.addEventListener('mousemove', (e) => {
-            if (!isDown) return;
-            e.preventDefault(); 
-            isDragging = true; 
-            
-            const x = e.pageX - track.offsetLeft;
-            const walk = (x - startX) * 1.5; 
-            
-            // Tính toán vận tốc (Khoảng cách giữa frame trước và frame hiện tại)
             const prevScrollLeft = track.scrollLeft;
-            track.scrollLeft = scrollLeft - walk;
-            velX = prevScrollLeft - track.scrollLeft; 
+            track.scrollLeft = startScrollLeft - dx * 1.5;
+            velX = track.scrollLeft - prevScrollLeft;
+            lastMoveTime = Date.now();
         });
 
-        // CHẶN BẤM NHẦM KHI KÉO
+        window.addEventListener('mouseup', stopDragging);
+        window.addEventListener('blur', stopDragging);
+
         track.addEventListener('click', (e) => {
             if (isDragging) {
-                e.preventDefault(); 
+                e.preventDefault();
                 e.stopPropagation();
+                isDragging = false;
             }
-        });
-        
+        }, true);
+
         track.style.cursor = 'grab';
     });
 });

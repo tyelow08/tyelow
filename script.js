@@ -61,35 +61,49 @@ const myPlaylist = [
         title: "Giải Cứu Thế Giới",
         subtitle: "Chill - La Phước Toàn Cover x Minh Anh Cover (TyeLow Mix)",
         cover: "https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?q=80&w=200",
-        audioSrc: "assets/audio/Giải Cứu Thế Giới Lofi - La Phước Toàn Cover x Minh Anh Cover (TyeLow Mix).mp3" // Đổi thành file nhạc của bạn
+        audioSrc: "assets/audio/music1.mp3"
     },
     {
         id: "song-02",
         title: "Ngồi Yên Tình Yêu Sẽ Đến",
         subtitle: "Chill - Kphuong lalala x TyeLow mix",
         cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=200",
-        audioSrc: "assets/audio/Ngồi Yên Tình Yêu Sẽ Đến - Kphuong lalala x TyeLow mix.mp3"
+        audioSrc: "assets/audio/music2_ngoiyentinhyeuseden.mp3"
     },
     {
         id: "song-03",
         title: "Làm Sao Để Em Tựa Vào",
         subtitle: "Lofi - Sino x TyeLow mix.mp3",
         cover: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=200",
-        audioSrc: "assets/audio/Làm Sao Để Em Tựa Vào - Sino x TyeLow mix.mp3"
+        audioSrc: "assets/audio/music3_lamsaodeemtuavao.mp3"
     },
     {
         id: "song-04",
         title: "Thủy Chung Remix",
         subtitle: "Remix - Thương Võ x TyeLow Mix",
         cover: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=200",
-        audioSrc: "assets/audio/Thủy Chung Remix - Thương Võ x TyeLow Mix.mp3"
+        audioSrc: "assets/audio/music4_thuychung.mp3"
     },
     {
         id: "song-05",
-        title: "???",
-        subtitle: "Nhạc sẽ cập nhật trong thời gian tới",
+        title: "Thì Thầm Thích Thả Thính",
+        subtitle: "Lofi - Lập Nguyên x TyeLow Mix",
         cover: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=200",
-        audioSrc: "assets/audio/bai-hat-5.mp3"
+        audioSrc: "assets/audio/music5_thithamthichthathinh.mp3"
+    },
+    {
+        id: "song-06",
+        title: "Mùa Đông Thứ Hai",
+        subtitle: "Chill - TyeLow",
+        cover: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=200",
+        audioSrc: "assets/audio/music6_muadongthuhai.mp3"
+    },
+    {
+        id: "song-07",
+        title: "Mùa Đông Thứ Hai",
+        subtitle: "Chill - TyeLow",
+        cover: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=200",
+        audioSrc: "assets/audio/music7_0512.mp3"
     }
 ];
 

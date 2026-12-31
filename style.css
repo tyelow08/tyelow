@@ -19,7 +19,7 @@ img {
 }
 
 /* =========================================================
-   1. CẤU HÌNH BIẾN MÀU (CSS VARIABLES) - Dễ chỉnh sửa về sau
+   1. CẤU HÌNH BIẾN MÀU
    ========================================================= */
 :root {
     --bg-main: #11131e;
@@ -33,7 +33,6 @@ img {
     --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Base Body Styling */
 body {
     background-color: var(--bg-main);
     color: var(--text-light);
@@ -43,7 +42,7 @@ body {
 }
 
 /* =========================================================
-   2. HEADER CAPSULE (FIXED & CENTERED)
+   2. HEADER
    ========================================================= */
 .main-header {
     position: fixed;
@@ -99,7 +98,7 @@ body {
 }
 
 /* =========================================================
-   4. NAVIGATION MENU & DROPDOWN
+   4. NAVIGATION MENU / DROPDOWN
    ========================================================= */
 .nav-menu {
     display: flex;
@@ -175,7 +174,7 @@ body {
 }
 
 /* =========================================================
-   5. HEADER ACTIONS (ICONS BÊN PHẢI)
+   5. HEADER ACTIONS
    ========================================================= */
 .header-actions {
     display: flex;
@@ -250,7 +249,7 @@ body {
 
     .dropdown-menu {
         position: static;
-        transform: none !important; /* Thêm !important để chặn triệt để transform */
+        transform: none !important;
         width: 100%;
         opacity: 1;
         visibility: visible;
@@ -270,7 +269,6 @@ body {
         align-items: center;
     }
 
-    /* KHẮC PHỤC LỖI LỆCH KHI HOVER TRÊN MOBILE */
     .nav-item:hover .dropdown-menu {
         transform: none !important;
     }
@@ -280,23 +278,22 @@ body {
     }
 }
 /* =========================================================
-   7. HERO SECTION & BACKGROUND
+   7. HERO SECTION / BACKGROUND
    ========================================================= */
 .container {
-    max-width: 1000px; /* Độ rộng chuẩn theo thiết kế */
+    max-width: 1000px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
 .hero-section {
     position: relative;
-    padding: 80px 0 60px 0; /* Khoảng cách từ Header xuống */
+    padding: 80px 0 60px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-/* --- LỚP NỀN PHÍA SAU CHỮ (REPLACEABLE BACKGROUND) --- */
 .hero-bg-layer {
     position: absolute;
     top: 0;
@@ -306,16 +303,9 @@ body {
     max-width: 900px;
     height: 350px;
     z-index: -1;
-    opacity: 0.4; /* Chỉnh độ mờ của ảnh/pattern nền */
-    
-    /* MẶC ĐỊNH: Lưới hạt (Dot grid) giống thiết kế Figma */
+    opacity: 0.4;
     background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
     background-size: 20px 20px;
-
-    /* CÁCH THAY ẢNH: Bỏ comment 2 dòng dưới đây và chèn link ảnh của bạn vào */
-    /* background-image: url('link-anh-cua-ban.jpg'); */
-    /* background-size: cover; background-position: center; */
-    
     mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
 }
@@ -344,7 +334,7 @@ body {
 }
 
 /* =========================================================
-   8. BENTO GRID (LƯỚI THẺ)
+   8. BENTO GRID
    ========================================================= */
 .bento-grid {
     display: grid;
@@ -353,7 +343,6 @@ body {
     width: 100%;
 }
 
-/* Định dạng chung cho các thẻ */
 .bento-card {
     background: #ffffff;
     border-radius: 20px;
@@ -372,7 +361,7 @@ body {
 
 .card-image-wrapper {
     width: 100%;
-    height: 200px; /* Chiều cao cố định cho ảnh */
+    height: 200px;
     overflow: hidden;
 }
 
@@ -384,7 +373,7 @@ body {
 }
 
 .bento-card:hover .card-img {
-    transform: scale(1.05); /* Hiệu ứng zoom nhẹ ảnh khi trỏ chuột */
+    transform: scale(1.05); 
 }
 
 .card-body {
@@ -417,7 +406,6 @@ body {
     color: #11131e;
 }
 
-/* Cột 3 chứa 2 thẻ nhỏ */
 .bento-col-small {
     display: flex;
     flex-direction: column;
@@ -425,7 +413,7 @@ body {
 }
 
 .small-card {
-    flex: 1; /* Chia đều chiều cao cho 2 thẻ nhỏ */
+    flex: 1;
     justify-content: center;
 }
 
@@ -434,11 +422,11 @@ body {
    ========================================================= */
 @media (max-width: 900px) {
     .bento-grid {
-        grid-template-columns: repeat(2, 1fr); /* Tablet: 2 cột */
+        grid-template-columns: repeat(2, 1fr);
     }
     .bento-col-small {
         grid-column: span 2;
-        flex-direction: row; /* Tablet: 2 thẻ nhỏ nằm ngang */
+        flex-direction: row;
     }
     .hero-title { font-size: 42px; }
 }
@@ -448,37 +436,35 @@ body {
     .hero-subtitle { font-size: 16px; }
     
     .bento-grid {
-        grid-template-columns: 1fr; /* Mobile: 1 cột (Xếp dọc toàn bộ) */
+        grid-template-columns: 1fr;
     }
     .bento-col-small {
         grid-column: span 1;
-        flex-direction: column; /* Mobile: Trở lại xếp dọc */
+        flex-direction: column;
     }
 }
 /* =========================================================
    10. FOOTER SECTION
    ========================================================= */
 :root {
-    /* Màu nền vàng nhạt giống thiết kế */
     --footer-bg: #FBE6C6; 
-    --footer-text-main: #11131E; /* Màu chữ đen đậm */
-    --footer-text-accent: #D4771C; /* Màu cam nâu cho chữ nghiêng */
+    --footer-text-main: #11131E;
+    --footer-text-accent: #D4771C;
 }
 
 .site-footer {
     background-color: var(--footer-bg);
     color: var(--footer-text-main);
     padding: 60px 0 40px 0;
-    margin-top: 0px; /* Tạo khoảng cách với phần trên */
+    margin-top: 0px;
 }
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1fr 1.5fr; /* Cột trái chiếm 40%, phải chiếm 60% */
+    grid-template-columns: 1fr 1.5fr;
     gap: 40px;
 }
 
-/* --- CỘT TRÁI (LOGO & THÔNG TIN) --- */
 .footer-brand {
     display: flex;
     flex-direction: column;
@@ -492,9 +478,6 @@ body {
     text-transform: uppercase;
     margin: 0;
 }
-
-/* Nếu bạn dùng ảnh thay chữ, bỏ comment đoạn dưới */
-/* .footer-logo-img { max-width: 150px; height: auto; display: block; } */
 
 .footer-desc {
     font-size: 15px;
@@ -534,10 +517,9 @@ body {
     color: var(--footer-bg);
 }
 
-/* --- CỘT PHẢI (CÁC LIÊN KẾT) --- */
 .footer-links-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 cột bằng nhau */
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
@@ -554,17 +536,17 @@ body {
 }
 
 .footer-list {
-    list-style: none; /* Bỏ dấu chấm tròn */
+    list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px; /* Khoảng cách giữa các dòng */
+    gap: 12px;
 }
 
 .footer-list a {
     text-decoration: none;
-    color: rgba(17, 19, 30, 0.7); /* Màu đen hơi mờ */
+    color: rgba(17, 19, 30, 0.7);
     font-size: 14px;
     font-weight: 500;
     transition: color 0.2s ease;
@@ -574,7 +556,6 @@ body {
     color: var(--footer-text-main);
 }
 
-/* Đường gạch chân riêng cho chữ "Cách dùng mẫu" */
 .footer-list a.link-underlined {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -587,14 +568,14 @@ body {
    ========================================================= */
 @media (max-width: 900px) {
     .footer-grid {
-        grid-template-columns: 1fr; /* Stack dọc cột trái và cụm cột phải */
+        grid-template-columns: 1fr;
         gap: 50px;
     }
 }
 
 @media (max-width: 600px) {
     .footer-links-container {
-        grid-template-columns: 1fr 1fr; /* Mobile hiển thị 2 cột liên kết cho gọn */
+        grid-template-columns: 1fr 1fr;
         gap: 30px;
     }
 }
@@ -610,7 +591,7 @@ body {
     flex-direction: column;
     gap: 20px;
     width: 100%;
-    max-width: 480px; /* Khống chế độ rộng của các nút */
+    max-width: 480px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -619,7 +600,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: #3b3c45; /* Nền xám đen đặc trưng của nút */
+    background-color: #3b3c45;
     border-radius: 20px;
     padding: 14px 24px;
     text-decoration: none;
@@ -629,7 +610,7 @@ body {
 }
 
 .guide-option-btn:hover {
-    background-color: #4a4b57; /* Sáng lên khi di chuột vào */
+    background-color: #4a4b57;
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
@@ -650,16 +631,14 @@ body {
     object-fit: contain;
 }
 
-/* Khu vực Chữ ở giữa */
 .option-text {
     font-size: 22px;
     font-weight: 700;
     letter-spacing: 0.5px;
-    flex-grow: 1; /* Đẩy icon và mũi tên sang 2 mép */
+    flex-grow: 1; 
     text-align: center;
 }
 
-/* Icon mũi tên khoanh tròn */
 .option-arrow {
     display: flex;
     align-items: center;
@@ -669,7 +648,6 @@ body {
     transition: transform 0.3s ease;
 }
 
-/* Hiệu ứng mũi tên bay nhẹ sang phải khi trỏ chuột */
 .guide-option-btn:hover .option-arrow {
     transform: translateX(4px);
 }
@@ -685,7 +663,7 @@ body {
     }
 }
 /* =========================================================
-   13. TRANG CON HƯỚNG DẪN CHI TIẾT (9:16 PORTRAIT)
+   13. TRANG CON HƯỚNG DẪN CHI TIẾT
    ========================================================= */
 .detail-guide-section {
     position: relative;
@@ -724,18 +702,17 @@ body {
     text-transform: uppercase;
 }
 
-/* --- CẤU TRÚC 3 CỘT CHO TỪNG BƯỚC --- */
 .steps-list {
     display: flex;
     flex-direction: column;
-    gap: 40px; /* Khoảng cách giữa các bước */
+    gap: 40px;
     max-width: 800px;
     margin: 0 auto 60px auto;
 }
 
 .step-card {
     display: grid;
-    grid-template-columns: 80px 1fr 200px; /* Cột 1: 80px | Cột 2: Co giãn | Cột 3: 200px (Chứa ảnh 9:16) */
+    grid-template-columns: 80px 1fr 200px;
     gap: 30px;
     background: rgba(26, 28, 40, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -745,13 +722,11 @@ body {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* Bước hoàn thành nổi bật hơn */
 .completion-card {
     border-color: var(--accent-orange);
     background: linear-gradient(135deg, rgba(255, 107, 0, 0.05) 0%, rgba(26, 28, 40, 0.4) 100%);
 }
 
-/* 1. Hình tròn số bước */
 .step-badge-col {
     display: flex;
     justify-content: center;
@@ -782,7 +757,6 @@ body {
     line-height: 1.1;
 }
 
-/* Trạng thái hình tròn Done */
 .step-circle.done {
     background-color: #10b981; /* Màu xanh hoàn thành */
     box-shadow: 0 5px 15px rgba(16, 185, 129, 0.35);
@@ -793,7 +767,6 @@ body {
     margin-top: -2px;
 }
 
-/* 2. Nội dung chữ ở giữa */
 .step-content-col {
     display: flex;
     flex-direction: column;
@@ -822,7 +795,6 @@ body {
     color: #ffffff;
 }
 
-/* 3. Khung ảnh tỉ lệ đứng 9:16 */
 .step-image-col {
     display: flex;
     justify-content: center;
@@ -830,8 +802,8 @@ body {
 
 .portrait-img-box {
     width: 100%;
-    max-width: 180px; /* Chiều rộng tối đa trên PC */
-    aspect-ratio: 9 / 16; /* ÉP TỈ LỆ 9:16 */
+    max-width: 180px;
+    aspect-ratio: 9 / 16;
     border-radius: 16px;
     overflow: hidden;
     border: 3px solid rgba(255, 255, 255, 0.08);
@@ -841,10 +813,9 @@ body {
 .guide-img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Cắt ảnh vừa khít khung */
+    object-fit: cover;
 }
 
-/* --- KHỐI LƯU Ý Ở CUỐI --- */
 .note-container {
     max-width: 800px;
     margin: 0 auto;
@@ -887,7 +858,7 @@ body {
     color: #ffffff;
 }
 
-/* --- TỐI ƯU CHO THIẾT BỊ DI ĐỘNG (MOBILE) --- */
+/*TỐI ƯU CHO THIẾT BỊ DI ĐỘNG (MOBILE)*/
 @media (max-width: 768px) {
     .guide-main-title {
         font-size: 32px;
@@ -898,7 +869,7 @@ body {
     }
 
     .step-card {
-        grid-template-columns: 1fr; /* Xếp chồng dọc 1 cột duy nhất */
+        grid-template-columns: 1fr;
         text-align: center;
         gap: 20px;
         padding: 24px;
@@ -909,14 +880,13 @@ body {
     }
 
     .portrait-img-box {
-        max-width: 160px; /* Thu nhỏ bớt ảnh trên điện thoại cho đỡ dài màn hình */
+        max-width: 160px;
     }
 }
 /* =========================================================
-   14. BỘ LỌC THIẾT BỊ & SCROLL & ẢNH NGANG PC
+   14. BỘ LỌC THIẾT BỊ / SCROLL / ẢNH NGANG PC
    ========================================================= */
 
-/* Khối Chọn Thiết Bị */
 .device-selector {
     background: rgba(26, 28, 40, 0.6);
     border: 1px solid var(--header-border);
@@ -960,7 +930,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* Nút PC đổi màu cam khi Hover */
 .device-btn.pc-btn:hover {
     background: var(--accent-orange);
     border-color: var(--accent-orange);
@@ -968,13 +937,11 @@ body {
     box-shadow: 0 4px 15px var(--accent-orange-glow);
 }
 
-/* Khoảng cách khi nhảy Link Anchor (Bù trừ khoảng Header bị che) */
 .device-section {
     scroll-margin-top: 100px;
     margin-bottom: 80px;
 }
 
-/* Tiêu đề chia cắt khu vực (Divider) */
 .section-divider {
     text-align: center;
     margin-bottom: 40px;
@@ -1002,15 +969,15 @@ body {
    ========================================================= */
 .landscape-img-box {
     width: 100%;
-    max-width: 320px; /* Lớn hơn ảnh đứng để hiển thị rõ ngang */
-    aspect-ratio: 5 / 4; /* TỈ LỆ 16:9 CHO ẢNH MÁY TÍNH */
+    max-width: 320px;
+    aspect-ratio: 5 / 4; 
     border-radius: 12px;
     overflow: hidden;
     border: 3px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-/* Tối ưu Mobile cho Layout Khung ngang */
+
 @media (max-width: 768px) {
     .device-btns {
         flex-direction: column;
@@ -1025,7 +992,7 @@ body {
     }
 }
 /* =========================================================
-   15. Ô GIỚI THIỆU & TẢI APP (APP DOWNLOAD BOX)
+   15. Ô GIỚI THIỆU & TẢI APP
    ========================================================= */
 .app-download-box {
     display: flex;
@@ -1036,7 +1003,7 @@ body {
     border-radius: 16px;
     padding: 20px;
     max-width: 600px;
-    margin: 0 auto 40px auto; /* Căn giữa và đẩy các bước xuống 40px */
+    margin: 0 auto 40px auto;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     transition: all 0.3s ease;
 }
@@ -1046,7 +1013,6 @@ body {
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* Khung viền trắng bo tròn cho logo */
 .app-icon {
     width: 60px;
     height: 60px;
@@ -1085,7 +1051,6 @@ body {
     line-height: 1.6;
 }
 
-/* Link tải màu cam nổi bật */
 .download-link {
     color: var(--accent-orange);
     text-decoration: none;
@@ -1095,12 +1060,11 @@ body {
 }
 
 .download-link:hover {
-    color: #ff8c33; /* Sáng hơn khi trỏ chuột */
+    color: #ff8c33;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-/* Tối ưu khi xem trên điện thoại */
 @media (max-width: 600px) {
     .app-download-box {
         flex-direction: column;
@@ -1113,14 +1077,13 @@ body {
    CẤU HÌNH LOGO HÌNH ẢNH CÁ NHÂN
    ========================================================= */
 .custom-logo-img {
-    height: 28px;              /* Chiều cao chuẩn cân đối với Header Capsule */
-    width: auto;               /* Tự động tính chiều rộng theo tỉ lệ ảnh */
-    object-fit: contain;       /* Giữ nguyên tỉ lệ logo không bị méo */
+    height: 28px;
+    width: auto;
+    object-fit: contain;
     display: block;
     transition: transform 0.3s ease;
 }
 
-/* Hiệu ứng phóng nhẹ khi di chuột vào Logo */
 .header-logo:hover .custom-logo-img {
     transform: scale(1.08);
 }
@@ -1148,7 +1111,6 @@ body {
 }
 .vote-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 25px var(--accent-orange-glow); }
 
-/* Trạng thái khi đã bấm nút */
 .vote-btn.voted {
     background-color: #4A4B57; box-shadow: none; pointer-events: none;
 }
@@ -1159,24 +1121,24 @@ body {
 /* =========================================================
    TÍNH NĂNG
    ========================================================= */
-   /* Tùy chỉnh thanh cuộn cho Chrome, Edge, Safari */
+   /* Tùy chỉnh thanh cuộn */
 ::-webkit-scrollbar {
-    width: 8px; /* Độ rộng thanh cuộn */
+    width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: rgba(15, 23, 42, 0.6); /* Nền đường ray cuộn */
+    background: rgba(15, 23, 42, 0.6);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2); /* Màu thanh trượt */
+    background: rgba(255, 255, 255, 0.2);
     border-radius: 20px;
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.4); /* Sáng lên khi rê chuột vào */
+    background: rgba(255, 255, 255, 0.4);
 }
 /* ================= BACK TO TOP ================= */
 .back-to-top {
@@ -1187,13 +1149,11 @@ body {
     height: 50px;
     border-radius: 50%;
     
-    /* Hiệu ứng kính mờ Glassmorphism cao cấp */
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     
-    /* Màu sắc & Đổ bóng */
     color: #ffffff;
     cursor: pointer;
     display: flex;
@@ -1201,33 +1161,28 @@ body {
     justify-content: center;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     
-    /* Trạng thái ẩn & Hiệu ứng xuất hiện bật nảy (Spring Physics) */
     opacity: 0;
     visibility: hidden;
     transform: translateY(20px) scale(0.8);
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     z-index: 999;
     
-    /* Chống viền xanh khi chạm trên điện thoại */
     -webkit-tap-highlight-color: transparent !important;
     outline: none !important;
 }
 
-/* Kiểu dáng Icon Mũi tên */
 .back-to-top .arrow-icon {
     width: 22px;
     height: 22px;
     transition: transform 0.3s ease;
 }
 
-/* Khi cuộn xuống -> Nút hiện ra mượt mà */
 .back-to-top.show {
     opacity: 1;
     visibility: visible;
     transform: translateY(0) scale(1);
 }
 
-/* Hiệu ứng rê chuột (Hover) -> Nổi lên + Phát sáng viền nhẹ */
 .back-to-top:hover {
     background: rgba(255, 255, 255, 0.22);
     border-color: rgba(255, 255, 255, 0.5);
@@ -1236,12 +1191,10 @@ body {
     transform: translateY(-5px) scale(1.08);
 }
 
-/* Hiệu ứng mũi tên nhích nhẹ lên trên khi hover */
 .back-to-top:hover .arrow-icon {
     transform: translateY(-3px);
 }
 
-/* Hiệu ứng chạm / Bấm (Active) -> Nhấn lún xuống chân thật */
 .back-to-top:active {
     transform: translateY(-1px) scale(0.92);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
@@ -1254,14 +1207,12 @@ body {
     width: 100%;
     height: 100%;
     z-index: 10000;
-    background: rgba(15, 23, 42, 0.85); /* Nền tối */
+    background: rgba(15, 23, 42, 0.85);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: center;
-    
-    /* Trạng thái ẩn mặc định */
     visibility: hidden;
     opacity: 0;
     transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -1277,8 +1228,6 @@ body {
     max-height: 90%;
     border-radius: 12px;
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
-    
-    /* Hiệu ứng thu phóng mượt */
     transform: scale(0.7);
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -1287,7 +1236,6 @@ body {
     transform: scale(1);
 }
 
-/* Nút X đóng popup */
 .lightbox-close {
     position: absolute;
     top: 20px;
@@ -1302,10 +1250,9 @@ body {
 
 .lightbox-close:hover,
 .lightbox-close:active {
-    color: #ff4757; /* Đổi màu đỏ khi chạm/hover */
+    color: #ff4757;
 }
 
-/* Biến con trỏ thành kính lúp cho các ảnh được phép click */
 .zoomable-img {
     cursor: zoom-in;
     border-radius: 8px;
@@ -1318,7 +1265,6 @@ body {
 }
 /* ==================== CLICK ==================== */
 
-/* 1. Mở rộng hiệu ứng chuyển động mượt cho tất cả các nút và thẻ tương tác */
 button, 
 a, 
 .btn, 
@@ -1333,7 +1279,6 @@ a,
                 background-color 0.2s ease !important;
 }
 
-/* 2. Hiệu ứng khi BẤM / CHẠM VÀO (Trạng thái Active) */
 button:active, 
 a:active, 
 .btn:active, 
@@ -1341,16 +1286,10 @@ a:active,
 .vote-btn:active, 
 .back-to-top:active,
 .card:active {
-    /* Co nhỏ nhẹ nút lại 5% tạo cảm giác nhấn chân thật */
     transform: scale(0.95) translateY(1px) !important;
-    
-    /* Ửng sáng giao diện glassmorphism */
     filter: brightness(1.25) !important;
-    
-    /* Đổ bóng chìm xuống */
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
 }
-/* Styling cho vòng tròn gợn sáng khi click */
 .ripple-btn:not(.back-to-top) {
     position: relative;
 }

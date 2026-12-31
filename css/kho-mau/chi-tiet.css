@@ -1,0 +1,590 @@
+/* =========================================================
+   TRANG CHI TIẾT MẪU (LIGHT MODE - ĐỒNG BỘ KHO MẪU)
+   ========================================================= */
+body {
+    background-color: #f8fafc !important;
+    color: #11131e;
+}
+
+.detail-page {
+    min-height: calc(100vh - 100px);
+    padding: 20px 0 80px;
+}
+
+.detail-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Nút quay lại Kho mẫu */
+.detail-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.detail-back-link:hover {
+    color: var(--accent-orange);
+    border-color: var(--accent-orange);
+}
+
+/* Khung nội dung chính (2 cột trên PC, 1 cột trên Mobile) */
+.detail-card {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 36px;
+    background: #ffffff;
+    border: 1px solid rgba(17, 19, 30, 0.06);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+    align-items: start;
+}
+
+/* Cột trái: Ảnh preview */
+.detail-media {
+    width: 100%;
+}
+
+.detail-thumb-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border: 1px solid rgba(17, 19, 30, 0.06);
+}
+
+/* Tự đổi sang khung dọc nếu mẫu có ratio: "9:16" */
+.detail-thumb-box.is-vertical {
+    max-width: 320px;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+}
+
+.detail-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Cột phải: Thông tin & nút dẫn tới CapCut */
+.detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.detail-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    background: var(--accent-orange);
+}
+
+.detail-badge.is-capcut { background: #11131e; }
+.detail-badge.is-pptx { background: #d35400; }
+.detail-badge.is-outro { background: #e74c3c; }
+
+.detail-ratio {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+.detail-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #11131e;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.detail-desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0;
+}
+
+/* Danh sách thành phần (hiện khi có mục includes) */
+.detail-includes-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 18px;
+}
+
+.detail-includes-box h3 {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #11131e;
+    margin: 0 0 10px;
+}
+
+.detail-includes-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Khu vực nút bấm hành động */
+.detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.detail-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 22px;
+    border-radius: 14px;
+    background: var(--accent-orange);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 20px var(--accent-orange-glow);
+}
+
+.detail-action-btn:hover {
+    background: #e05e00;
+    transform: translateY(-2px);
+}
+
+/* Nếu SVG capcutlogo.svg màu đen, bộ lọc này đổi sang màu trắng trên nền nút cam */
+.action-btn-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+}
+
+.detail-action-btn.is-disabled {
+    background: #cbd5e1;
+    color: #475569;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+.detail-extra-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #11131e;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.detail-secondary-btn:hover {
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+    background: #fff7ed;
+}
+
+.detail-guide-note {
+    font-size: 13px;
+    color: #64748b;
+    margin: 4px 0 0;
+    line-height: 1.5;
+}
+
+.detail-guide-note a {
+    color: var(--accent-orange);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Trạng thái không tìm thấy mẫu */
+.detail-not-found {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 50px 24px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.detail-not-found h2 {
+    font-size: 24px;
+    color: #11131e;
+    margin: 0 0 10px;
+}
+
+.detail-not-found p {
+    color: #64748b;
+    margin: 0 0 22px;
+}
+
+.detail-not-found .detail-action-btn {
+    width: auto;
+    padding: 12px 26px;
+}
+
+/* Responsive Mobile & Tablet */
+@media (max-width: 820px) {
+    .detail-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .detail-title {
+        font-size: 23px;
+    }
+}
+/* =========================================================
+   GHI ĐÈ HIỂN THỊ NHIỀU NHÃN RATIO / LOẠI MẪU TÙY CHỈNH
+   ========================================================= */
+.detail-ratio {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+}
+
+.detail-ratio .ratio-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.detail-ratio .ratio-chip.is-landscape {
+    color: #334155;
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.detail-ratio .ratio-chip.is-vertical {
+    color: #c2410c;
+    background: #fff7ed;
+    border-color: #fed7aa;
+}
+
+.detail-ratio .ratio-chip.is-square {
+    color: #374151;
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+/* =========================================================
+   GIAO DIỆN RIÊNG CHO TRANG CHI TIẾT COMBO (NHIỀU MẪU + ẢNH)
+   ========================================================= */
+.combo-detail {
+    width: 100%;
+}
+
+/* Khung giới thiệu chung của Combo ở trên cùng */
+.combo-hero {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 28px;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid rgba(17, 19, 30, 0.06);
+    border-radius: 24px;
+    padding: 24px 28px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+}
+
+.combo-hero.no-thumb {
+    grid-template-columns: 1fr;
+}
+
+.combo-hero-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border: 1px solid rgba(17, 19, 30, 0.06);
+}
+
+.combo-hero-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.combo-hero-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.combo-hero-info .detail-title {
+    font-size: 26px;
+}
+
+.combo-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c2410c;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+}
+
+/* Tiêu đề khu vực danh sách mẫu con */
+.combo-section-head {
+    margin-bottom: 16px;
+}
+
+.combo-section-head h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #11131e;
+    margin: 0 0 4px;
+}
+
+.combo-section-head p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Danh sách từng mẫu con tách riêng kèm ảnh */
+.combo-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.combo-item-card {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 26px;
+    align-items: stretch;
+    background: #ffffff;
+    border: 1px solid rgba(17, 19, 30, 0.06);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+                box-shadow 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.combo-item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* Ảnh từng mẫu con */
+.combo-item-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 1px solid rgba(17, 19, 30, 0.06);
+    align-self: center;
+}
+
+.combo-item-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Nếu mẫu con có tỉ lệ dọc (9:16, 4:5...) thì hiển thị trọn khung không bị cắt */
+.combo-item-media.is-vertical img {
+    object-fit: contain;
+    background: #f1f5f9;
+}
+
+.combo-item-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.combo-item-index {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: rgba(17, 19, 30, 0.82);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+/* Nội dung từng mẫu con */
+.combo-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.combo-item-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: #11131e;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.combo-item-desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+}
+
+.combo-item-note {
+    font-size: 13px;
+    color: #9a3412;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.combo-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.combo-item-action-btn {
+    width: auto;
+    padding: 11px 20px;
+    font-size: 14px;
+    border-radius: 12px;
+}
+
+.combo-item-detail-link {
+    width: auto;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    border-radius: 12px;
+}
+
+.combo-guide-note {
+    margin-top: 22px;
+    text-align: center;
+}
+
+/* Responsive cho điện thoại & máy tính bảng */
+@media (max-width: 820px) {
+    .combo-hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .combo-hero-info .detail-title {
+        font-size: 22px;
+    }
+
+    .combo-item-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .combo-item-title {
+        font-size: 19px;
+    }
+
+    .combo-item-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .combo-item-action-btn,
+    .combo-item-detail-link {
+        width: 100%;
+    }
+}

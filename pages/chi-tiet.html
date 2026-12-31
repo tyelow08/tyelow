@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết mẫu - TyeLow</title>
+
+    <!-- 1. CSS chung trước, CSS riêng sau -->
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/kho-mau/chi-tiet.css">
+
+    <!-- 2. Thư viện ngoài -> JS chung -> Dữ liệu -> JS trang chi tiết -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="../script.js" defer></script>
+    <script src="../js/features/templates-data.js" defer></script>
+    <script src="../js/features/detail.js" defer></script>
+</head>
+<body>
+<!-- ================= HEADER SECTION ================= -->
+<header class="main-header">
+    <div class="header-pill">
+        <a href="../index.html" class="header-logo">
+            <img src="../assets/images/tyelowlogo.png" alt="TyeLow Logo" class="custom-logo-img">
+            <span class="logo-text">TyeLow</span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-link">Trang chủ</a>
+
+            <div class="nav-item has-dropdown">
+                <a href="../huong-dan.html" class="nav-link dropdown-toggle">
+                    Hướng dẫn
+                    <svg class="arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="../huong-dan-capcut.html" class="dropdown-item">Cách dùng mẫu CapCut</a>
+                    <a href="../huong-dan-powerpoint.html" class="dropdown-item">Chèn Video vào PowerPoint</a>
+                    <a href="../huong-dan-canva.html" class="dropdown-item">Sử dụng trên Canva</a>
+                </div>
+            </div>
+
+            <a href="../goc-nho.html" class="nav-link">Góc nhỏ</a>
+            <a href="../lien-he.html" class="nav-link">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="../huong-dan.html" class="nav-link action-btn guide-btn" title="Hướng dẫn" aria-label="Hướng dẫn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+            </a>
+
+            <a href="../index.html" class="nav-link action-btn orange-btn" aria-label="Trang chủ" title="Trang chủ">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ================= NỘI DUNG CHI TIẾT MẪU ================= -->
+<main class="detail-page">
+    <div class="detail-container">
+        <a href="kho-mau.html" class="detail-back-link">&larr; Quay lại Kho mẫu</a>
+
+        <!-- Khung hiển thị chính -->
+        <article id="templateDetail" class="detail-card" style="display: none;">
+            <div class="detail-media">
+                <div id="detailThumbBox" class="detail-thumb-box">
+                    <img id="detailThumb" class="detail-thumb-img" src="" alt="">
+                </div>
+            </div>
+
+            <div class="detail-info">
+                <div class="detail-meta">
+                    <span id="detailBadge" class="detail-badge"></span>
+                    <span id="detailRatio" class="detail-ratio"></span>
+                </div>
+
+                <h1 id="detailTitle" class="detail-title"></h1>
+                <p id="detailDesc" class="detail-desc"></p>
+
+                <div id="detailIncludesBox" class="detail-includes-box" style="display: none;">
+                    <h3>Trong mẫu này gồm có</h3>
+                    <ul id="detailIncludes" class="detail-includes-list"></ul>
+                </div>
+
+                <div class="detail-actions">
+                    <!-- Nút chính mở trang mẫu trên CapCut -->
+                    <a id="detailActionBtn" class="detail-action-btn" target="_blank" rel="noopener noreferrer">
+                        <img id="detailActionIcon" src="../assets/images/capcutlogo.svg" alt="CapCut" class="action-btn-icon">
+                        <span id="detailActionText">Dùng mẫu trên CapCut</span>
+                    </a>
+
+                    <!-- Các nút phụ (tự hiện nếu là mẫu Combo có extraButtons) -->
+                    <div id="detailExtraActions" class="detail-extra-actions" style="display: none;"></div>
+                </div>
+
+                <p class="detail-guide-note">
+                    Chưa biết cách sử dụng? Xem ngay <a id="detailGuideLink" href="../huong-dan-capcut.html">hướng dẫn dùng mẫu CapCut</a>.
+                </p>
+            </div>
+        </article>
+        
+        <!-- Khung hiển thị RIÊNG cho mẫu Combo (gồm nhiều mẫu + nhiều ảnh tương ứng) -->
+        <section id="comboDetail" class="combo-detail" style="display: none;">
+            <div id="comboHero" class="combo-hero">
+                <div id="comboThumbBox" class="combo-hero-thumb">
+                    <img id="comboThumb" src="" alt="">
+                </div>
+
+                <div class="combo-hero-info">
+                    <div class="detail-meta">
+                        <span id="comboBadge" class="detail-badge">COMBO</span>
+                        <span id="comboCount" class="combo-count"></span>
+                        <div id="comboRatio" class="detail-ratio combo-hero-ratios"></div>
+                    </div>
+
+                    <h1 id="comboTitle" class="detail-title"></h1>
+                    <p id="comboDesc" class="detail-desc"></p>
+
+                    <div id="comboIncludesBox" class="detail-includes-box" style="display: none;">
+                        <h3>Tổng quan bộ combo</h3>
+                        <ul id="comboIncludes" class="detail-includes-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="combo-section-head">
+                <h2>Các mẫu trong combo</h2>
+                <p>Mỗi mẫu có ảnh xem trước và nút mở riêng để bạn dùng nhanh từng phần.</p>
+            </div>
+
+            <div id="comboItemsList" class="combo-items-list"></div>
+
+            <p id="comboGuideNote" class="detail-guide-note combo-guide-note"></p>
+        </section>
+
+        <!-- Hiện khi URL thiếu ?id= hoặc nhập sai mã mẫu -->
+        <section id="templateNotFound" class="detail-not-found" style="display: none;">
+            <h2>Không tìm thấy mẫu này</h2>
+            <p>Đường dẫn có thể đã cũ hoặc mã mẫu chưa được cập nhật.</p>
+            <a href="kho-mau.html" class="detail-action-btn">Quay lại Kho mẫu</a>
+        </section>
+    </div>
+</main>
+
+<!-- ================= FOOTER SECTION ================= -->
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h2 class="footer-logo">TYELOW</h2>
+            <p class="footer-desc">
+                Đây là góc nhỏ cũng như là một dự án nhỏ mình muốn xây dựng để dành tặng ý nghĩa đến mọi người
+            </p>
+            <p class="footer-copy">&copy; 2026 TyeLow. All rights reserved</p>
+
+            <div class="footer-socials">
+                <a href="https://www.tiktok.com/@tyelow08" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="Ghé thăm TikTok của mình">
+                    <svg width="20" height="20" viewBox="0 0 448 512" fill="currentColor">
+                        <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
+                    </svg>
+                </a>
+                <a href="https://mobile.capcutshare.com/sv2/ZSgqJ48gd/" target="_blank" rel="noopener noreferrer" aria-label="CapCut" title="Xem các mẫu CapCut">
+                    <img src="../assets/images/capcutlogo.svg" alt="CapCut" style="width: 20px; height: 20px;">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-links-container">
+            <div class="footer-col">
+                <h4 class="footer-heading">Đặc trưng</h4>
+                <ul class="footer-list">
+                    <li><a href="https://mobile.capcutshare.com/sv2/ZSgqJ48gd/">Intro</a></li>
+                    <li><a href="../huong-dan.html">Cách dùng mẫu</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">Tìm hiểu thêm</h4>
+                <ul class="footer-list">
+                    <li><a href="../huong-dan-powerpoint.html">Chèn mẫu vào PP</a></li>
+                    <li><a href="../huong-dan-canva.html">Chèn mẫu vào Canva</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">Hỗ trợ</h4>
+                <ul class="footer-list">
+                    <li><a href="../lien-he.html">Liên hệ</a></li>
+                    <li><a href="../lien-he.html#directEmailBox">Góp ý</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
