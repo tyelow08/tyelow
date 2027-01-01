@@ -3,6 +3,7 @@
 // =========================================================
 document.addEventListener('DOMContentLoaded', () => {
     const detailCard = document.getElementById('templateDetail');
+    const extraContentBox = document.getElementById('detailExtraContent');
     const comboSection = document.getElementById('comboDetail');
     const notFoundBox = document.getElementById('templateNotFound');
     if (!detailCard && !comboSection) return;
@@ -16,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!item) {
         if (detailCard) detailCard.style.display = 'none';
+        if (extraContentBox) extraContentBox.style.display = 'none';
         if (comboSection) comboSection.style.display = 'none';
         if (notFoundBox) notFoundBox.style.display = 'block';
         return;
@@ -91,6 +93,268 @@ document.addEventListener('DOMContentLoaded', () => {
     document.title = `${item.name} - TyeLow`;
     if (notFoundBox) notFoundBox.style.display = 'none';
 
+    const isSafeMediaSrc = (url) => {
+        if (typeof url !== 'string') return false;
+        const trimmed = url.trim();
+        if (!trimmed) return false;
+        return !/^(javascript|vbscript|data):/i.test(trimmed);
+    };
+
+    const resolveMediaSrc = (url) => {
+        const trimmed = url.trim();
+        return /^https?:\/\//i.test(trimmed) ? trimmed : encodeURI(trimmed);
+    };
+
+    function getYouTubeId(url) {
+        try {
+            const parsed = new URL(url.trim());
+            const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+            let id = '';
+            if (host === 'youtu.be') {
+                id = parsed.pathname.slice(1).split('/')[0];
+            } else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+                if (parsed.pathname === '/watch') {
+                    id = parsed.searchParams.get('v') || '';
+                } else if (parsed.pathname.startsWith('/shorts/') || parsed.pathname.startsWith('/embed/')) {
+                    id = parsed.pathname.split('/')[2] || '';
+                }
+            }
+            return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function renderExtraSections(container, targetItem) {
+        if (!container) return;
+        container.innerHTML = '';
+
+        const sections = Array.isArray(targetItem.extraSections) ? targetItem.extraSections : [];
+        if (sections.length === 0) {
+            container.style.display = 'none';
+            return;
+        }
+
+        const createBlockWrapper = (titleText) => {
+            const blockEl = document.createElement('div');
+            blockEl.className = 'extra-block';
+            if (typeof titleText === 'string' && titleText.trim() !== '') {
+                const heading = document.createElement('h2');
+                heading.className = 'extra-block-title';
+                heading.textContent = titleText.trim();
+                blockEl.appendChild(heading);
+            }
+            return blockEl;
+        };
+
+        const checkContainerEmpty = () => {
+            if (container.childElementCount === 0) {
+                container.style.display = 'none';
+            }
+        };
+
+        sections.forEach(block => {
+            if (!block || typeof block !== 'object') return;
+            const type = String(block.type || '').toLowerCase();
+
+            // --- LOẠI 1: NỘI DUNG VĂN BẢN ---
+            if (type === 'text') {
+                const paragraphs = Array.isArray(block.content)
+                    ? block.content.map(p => String(p ?? '').trim()).filter(Boolean)
+                    : (typeof block.content === 'string'
+                        ? block.content.split(/\n+/).map(p => p.trim()).filter(Boolean)
+                        : []);
+                const bullets = Array.isArray(block.items)
+                    ? block.items.map(b => String(b ?? '').trim()).filter(Boolean)
+                    : [];
+
+                if (paragraphs.length === 0 && bullets.length === 0) return;
+
+                const blockEl = createBlockWrapper(block.title);
+                paragraphs.forEach(text => {
+                    const p = document.createElement('p');
+                    p.className = 'extra-text-body';
+                    p.textContent = text;
+                    blockEl.appendChild(p);
+                });
+
+                if (bullets.length > 0) {
+                    const ul = document.createElement('ul');
+                    ul.className = 'extra-text-list';
+                    bullets.forEach(itemText => {
+                        const li = document.createElement('li');
+                        li.textContent = itemText;
+                        ul.appendChild(li);
+                    });
+                    blockEl.appendChild(ul);
+                }
+
+                container.appendChild(blockEl);
+                return;
+            }
+
+            // --- LOẠI 2: ẢNH (CÓ ẢNH MỚI HIỆN KHUNG, RỖNG HOẶC LỖI THÌ ẨN) ---
+            if (type === 'image') {
+                let rawImages = [];
+                if (Array.isArray(block.images)) {
+                    rawImages = block.images.map(entry =>
+                        typeof entry === 'string'
+                            ? { src: entry, caption: '' }
+                            : { src: entry && entry.src, caption: entry && entry.caption }
+                    );
+                } else if (isSafeMediaSrc(block.src)) {
+                    rawImages = [{ src: block.src, caption: block.caption || '' }];
+                }
+
+                const validImages = rawImages.filter(imgObj => isSafeMediaSrc(imgObj.src));
+                if (validImages.length === 0) return;
+
+                const blockEl = createBlockWrapper(block.title);
+                const grid = document.createElement('div');
+                grid.className = validImages.length > 1
+                    ? 'extra-image-grid is-multi'
+                    : 'extra-image-grid is-single';
+
+                const parsedImgRatio = parseRatio(block.ratio);
+
+                validImages.forEach(imgObj => {
+                    const figure = document.createElement('figure');
+                    figure.className = 'extra-image-frame';
+
+                    if (validImages.length === 1 && parsedImgRatio && parsedImgRatio.value < 0.85) {
+                        figure.classList.add('is-vertical');
+                    }
+
+                    const img = document.createElement('img');
+                    const finalSrc = resolveMediaSrc(imgObj.src);
+                    img.src = finalSrc;
+                    img.alt = imgObj.caption || block.title || targetItem.name;
+                    img.loading = 'lazy';
+
+                    // Nếu đường dẫn ảnh sai/thiếu file -> tự ẩn khung ảnh luôn
+                    img.addEventListener('error', () => {
+                        console.warn('Không tải được ảnh tùy chỉnh:', finalSrc);
+                        figure.remove();
+                        if (grid.childElementCount === 0) {
+                            blockEl.remove();
+                            checkContainerEmpty();
+                        }
+                    });
+
+                    figure.appendChild(img);
+
+                    if (typeof imgObj.caption === 'string' && imgObj.caption.trim() !== '') {
+                        const cap = document.createElement('figcaption');
+                        cap.className = 'extra-media-caption';
+                        cap.textContent = imgObj.caption.trim();
+                        figure.appendChild(cap);
+                    }
+
+                    grid.appendChild(figure);
+                });
+
+                blockEl.appendChild(grid);
+                container.appendChild(blockEl);
+                return;
+            }
+
+            // --- LOẠI 3: VIDEO (BẤM VÀO MỚI PHÁT, HỖ TRỢ MP4 & YOUTUBE) ---
+            if (type === 'video') {
+                if (!isSafeMediaSrc(block.src)) return;
+
+                const rawSrc = block.src.trim();
+                const ytId = getYouTubeId(rawSrc);
+                const resolvedSrc = ytId ? rawSrc : resolveMediaSrc(rawSrc);
+
+                const blockEl = createBlockWrapper(block.title);
+                const playerBox = document.createElement('div');
+                playerBox.className = 'extra-video-box';
+
+                const parsedVidRatio = parseRatio(block.ratio);
+                if (parsedVidRatio) {
+                    playerBox.style.aspectRatio = `${parsedVidRatio.w} / ${parsedVidRatio.h}`;
+                    if (parsedVidRatio.value < 0.85) {
+                        playerBox.classList.add('is-vertical');
+                    }
+                }
+
+                const facade = document.createElement('button');
+                facade.type = 'button';
+                facade.className = 'extra-video-facade';
+                facade.setAttribute('aria-label', `Phát video ${block.title || targetItem.name}`);
+
+                const posterSrc = isSafeMediaSrc(block.poster)
+                    ? resolveMediaSrc(block.poster)
+                    : (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '');
+
+                if (posterSrc) {
+                    const posterImg = document.createElement('img');
+                    posterImg.src = posterSrc;
+                    posterImg.alt = block.title || targetItem.name;
+                    posterImg.loading = 'lazy';
+                    posterImg.addEventListener('error', () => posterImg.remove());
+                    facade.appendChild(posterImg);
+                }
+
+                const overlay = document.createElement('span');
+                overlay.className = 'extra-video-overlay';
+                overlay.innerHTML = `
+                    <span class="extra-video-play-btn">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                        </svg>
+                    </span>
+                    <span class="extra-video-label">Bấm để phát video</span>
+                `;
+                facade.appendChild(overlay);
+
+                facade.addEventListener('click', () => {
+                    playerBox.innerHTML = '';
+
+                    if (ytId) {
+                        const iframe = document.createElement('iframe');
+                        iframe.className = 'extra-video-embed';
+                        iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+                        iframe.title = block.title || targetItem.name;
+                        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                        iframe.allowFullscreen = true;
+                        playerBox.appendChild(iframe);
+                    } else {
+                        const video = document.createElement('video');
+                        video.className = 'extra-video-native';
+                        video.src = resolvedSrc;
+                        video.controls = true;
+                        video.playsInline = true;
+                        if (posterSrc) video.poster = posterSrc;
+
+                        video.addEventListener('error', () => {
+                            console.error('Không tải được video:', resolvedSrc);
+                            playerBox.innerHTML = '<div class="extra-video-error">Không tải được video. Hãy kiểm tra lại đường dẫn file.</div>';
+                        });
+
+                        playerBox.appendChild(video);
+                        video.play().catch(err => {
+                            console.warn('Không tự phát được sau khi bấm:', err);
+                        });
+                    }
+                });
+
+                playerBox.appendChild(facade);
+                blockEl.appendChild(playerBox);
+
+                if (typeof block.caption === 'string' && block.caption.trim() !== '') {
+                    const cap = document.createElement('p');
+                    cap.className = 'extra-media-caption extra-video-caption';
+                    cap.textContent = block.caption.trim();
+                    blockEl.appendChild(cap);
+                }
+
+                container.appendChild(blockEl);
+            }
+        });
+
+        container.style.display = container.childElementCount > 0 ? 'flex' : 'none';
+    }
     // ==================== CHẾ ĐỘ 1: TRANG CHI TIẾT COMBO ====================
     const comboItems = (item.category === 'combo' && typeof resolveComboItems === 'function')
         ? resolveComboItems(item)
@@ -233,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     actionBtn.appendChild(textSpan);
                 } else {
                     actionBtn.classList.add('is-disabled');
-                    actionBtn.textContent = 'Link đang cập nhật';
+                    actionBtn.textContent = 'Đang cập nhật';
                 }
 
                 actions.appendChild(actionBtn);
@@ -341,7 +605,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         actionBtn.removeAttribute('href');
         actionBtn.classList.add('is-disabled');
-        actionText.textContent = 'Link đang cập nhật';
+        actionText.textContent = 'Đang cập nhật';
         actionIcon.style.display = 'none';
     }
 
@@ -374,5 +638,6 @@ document.addEventListener('DOMContentLoaded', () => {
         guideLink.textContent = 'hướng dẫn dùng mẫu CapCut';
     }
 
+    renderExtraSections(extraContentBox, item);
     detailCard.style.display = 'grid';
 });

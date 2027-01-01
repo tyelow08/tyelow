@@ -100,8 +100,8 @@ const myPlaylist = [
     },
     {
         id: "song-07",
-        title: "Mùa Đông Thứ Hai",
-        subtitle: "Chill - TyeLow",
+        title: "0512",
+        subtitle: "Chill - Hayho & Souya x TyeLow MiX",
         cover: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=200",
         audioSrc: "assets/audio/music7_0512.mp3"
     }

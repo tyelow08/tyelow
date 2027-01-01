@@ -22,7 +22,7 @@ const TEMPLATES_DATA = [
         actionUrl: "https://mobile.capcutshare.com/sv2/ZSgqjcckk/",
         comboItems: [
             "intro-1",
-            "outro-youtube-01",
+            "outro-1",
         ]
     },
     {
@@ -59,7 +59,7 @@ const TEMPLATES_DATA = [
         badge: "CapCut",
         thumb: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=900",
         ratio: "16:9",
-        description: "Mẫu intro nhịp nhanh, hiệu ứng chuyển cảnh mạnh, phù hợp mở đầu video game hoặc bài thuyết trình chủ đề công nghệ.",
+        description: "",
         includes: [123],
         actionLabel: "Dùng mẫu trên CapCut",
         actionUrl: "https://mobile.capcutshare.com/sv2/ZSgqjcckk/"
@@ -67,30 +67,66 @@ const TEMPLATES_DATA = [
 
     // ---------- 3. MẪU PPTX ----------
     {
-        id: "pptx-thuyet-trinh-01",
+        id: "pptx-01",
         category: "pptx",
-        name: "Slide Thuyết Trình Đa Dụng",
+        name: "Slide Thuyết Trình",
         badge: "PPTX",
         thumb: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=900",
         ratio: "16:9",
-        description: "Bộ slide tối giản, bố cục thoáng, dễ thay nội dung cho các bài thuyết trình nhóm.",
+        description: "",
         includes: [
+            "Số lượng slide:",
+            "Hiệu ứng",
+            "Font",
             "Tệp PowerPoint (.pptx)",
-            "Dễ dàng chèn thêm video Intro/Outro"
+            "16:9"
         ],
         actionLabel: "Tải mẫu PowerPoint",
-        actionUrl: ""
+        actionUrl: "",
+        //THÔNG TIN THÊM
+        extraSections: [
+            {
+                type: "text",
+                title: "Mô tả",
+                content: "",
+                items: []
+            },
+            {
+                type: "image",
+                title: "Ảnh xem trước bố cục",
+                src: "",
+                caption: "Khung hình mẫu sau khi thay tiêu đề",
+                ratio: "16:9"
+            },
+            {
+                type: "image",
+                title: "Các cảnh nổi bật",
+                images: [
+                    { src: "", caption: "Cảnh mở đầu" },
+                    { src: "", caption: "Cảnh chuyển" }
+                ]
+            },
+            {
+                type: "video",
+                title: "Video xem thử mẫu",
+                src: "",
+                poster: "../assets/images/intro/gaming-01.jpg",
+                caption: "Bấm vào để phát video xem thử",
+                ratio: "16:9"
+            }
+        ]
+
     },
 
     // ---------- 4. OUTRO CAPCUT ----------
     {
-        id: "outro-youtube-01",
+        id: "outro-1",
         category: "outro",
-        name: "Mẫu Outro YouTube",
+        name: "Mẫu Outro",
         badge: "OUTRO",
         thumb: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=900",
         ratio: "16:9",
-        description: "Đoạn kết gọn gàng, phù hợp khép lại bài thuyết trình hoặc video ngắn trên TikTok, YouTube.",
+        description: "",
         includes: [],
         actionLabel: "Dùng mẫu trên CapCut",
         actionUrl: "https://mobile.capcutshare.com/sv2/ZSgqJ48gd/"

@@ -67,7 +67,7 @@ body{padding-top: 0px;}
     font-weight: 600;
 }
 
-/* --- Khung Kéo/Trượt (Carousel) --- */
+/* --- Khung Kéo/Trượt --- */
 .carousel-container {
     position: relative;
     width: 100%;
@@ -80,8 +80,6 @@ body{padding-top: 0px;}
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
     padding: 5px 0 10px 0;
-    
-    /* Ẩn thanh cuộn mặc định */
     -ms-overflow-style: none;  
     scrollbar-width: none;  
 }
@@ -90,7 +88,7 @@ body{padding-top: 0px;}
     display: none; 
 }
 
-/* --- Thẻ Mẫu (Template Card) --- */
+/* --- Thẻ Mẫu --- */
 .template-card {
     flex-shrink: 0;
     background: #ffffff;
@@ -178,10 +176,10 @@ body{padding-top: 0px;}
 
 /* --- Dòng chữ trong Thẻ (Theo yêu cầu của bạn) --- */
 .card-info {
-    padding: 16px;
+    padding: 8px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0px;
 }
 
 /* 1. Dòng chữ nhỏ ghi tên mẫu */
@@ -272,7 +270,7 @@ body{padding-top: 0px;}
 .card-ratios {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
     margin: 6px 0 10px;
 }
 
